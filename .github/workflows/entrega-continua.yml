@@ -1,0 +1,33 @@
+name: Entrega continua del minimarket
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preparar-entrega:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obtener archivos del repositorio
+        uses: actions/checkout@v6
+
+      - name: Comprobar que existe la página principal
+        run: test -s index.html
+
+      - name: Guardar archivos de entrega
+        uses: actions/upload-artifact@v4
+        with:
+          name: sistema-compras-minimarket
+          path: |
+            index.html
+            README.md
+          if-no-files-found: error
