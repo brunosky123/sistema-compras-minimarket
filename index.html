@@ -2,13 +2,99 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Sistema Integrado de Compras Automatizadas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123f78">
+  <title>Minimarket+ | Compras automatizadas</title>
+  <link rel="stylesheet" href="styles/styles.css">
 </head>
 <body>
-  <h1>Sistema Integrado de Compras Automatizadas para Minimarkets</h1>
-  <p>Repositorio del equipo de desarrollo.</p>
-  <p>probando conexion alumno bruno ccencho editado</p>
-  <P>ingresar para probar conexion desde github cursor bruno</P>
-  <p>NUEVO MENSAJE DE PRUEBA</p>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="home"><span class="brand-mark">▣</span><span>Minimarket<span class="brand-plus">+</span><small>Compra rápido, fácil y seguro</small></span></a>
+    <div class="top-actions">
+      <span id="userBadge" class="user-badge">Cliente</span>
+      <button class="btn btn-light btn-small" id="switchRole">Cambiar rol</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="side-label">MENÚ PRINCIPAL</div>
+      <button class="nav-link active" data-view="home">⌂ <span>Inicio</span></button>
+      <button class="nav-link" data-view="products">▦ <span>Productos</span></button>
+      <button class="nav-link" data-view="cart">🛒 <span>Mi carrito</span><b id="cartCount" class="count">0</b></button>
+      <button class="nav-link" data-view="history">▤ <span>Mis compras</span></button>
+      <button class="nav-link" data-view="promos">◆ <span>Promociones</span></button>
+      <div id="adminNav" class="admin-nav hidden">
+        <div class="side-label">ADMINISTRACIÓN</div>
+        <button class="nav-link" data-view="admin">⚙ <span>Panel administrador</span></button>
+      </div>
+      <div class="sidebar-note"><b>Minimarket+</b><br>Prototipo académico<br><small>Datos guardados en este navegador</small></div>
+    </aside>
+
+    <section class="content">
+      <section id="view-home" class="view">
+        <div class="welcome-row">
+          <div><p class="eyebrow">BIENVENIDO A MINIMARKET+</p><h1>Tu compra, más simple.</h1><p class="muted">Escanea, agrega al carrito y paga en pocos pasos.</p></div>
+          <div class="welcome-icon">🛍️</div>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-card primary-card" data-view="products"><span class="quick-icon">▦</span><b>Ver productos</b><small>Explora nuestro catálogo</small><span class="card-arrow">→</span></button>
+          <button class="quick-card" data-view="scanner"><span class="quick-icon">▧</span><b>Escanear producto</b><small>Busca por código QR</small><span class="card-arrow">→</span></button>
+          <button class="quick-card" data-view="cart"><span class="quick-icon">🛒</span><b>Ver mi carrito</b><small>Revisa tu compra</small><span class="card-arrow">→</span></button>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">SELECCIÓN DEL DÍA</p><h2>Productos destacados</h2></div><button class="text-button" data-view="products">Ver todos →</button></div>
+        <div id="featuredProducts" class="product-grid"></div>
+        <div class="info-banner"><span>💡</span><div><b>Compra sin complicaciones</b><p>Este prototipo simula el proceso de compra y la actualización automática del inventario.</p></div></div>
+      </section>
+
+      <section id="view-products" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">CATÁLOGO</p><h1>Nuestros productos</h1><p class="muted">Encuentra lo que necesitas para tu día.</p></div><button class="btn btn-primary" data-view="scanner">▧ Escanear código</button></div>
+        <div class="toolbar"><input id="productSearch" class="search-input" placeholder="Buscar producto..." type="search"><select id="categoryFilter"><option value="Todos">Todas las categorías</option><option>Bebidas</option><option>Snacks</option><option>Abarrotes</option><option>Lácteos</option></select></div>
+        <div id="allProducts" class="product-grid"></div>
+      </section>
+
+      <section id="view-scanner" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">LECTOR DE PRODUCTOS</p><h1>Escanea tu producto</h1><p class="muted">Ingresa el código del producto o utiliza la cámara si tu navegador lo permite.</p></div></div>
+        <div class="scanner-layout">
+          <div class="scanner-box"><div class="scanner-graphic">▦<span></span></div><h3>Escáner de código QR</h3><p class="muted">Coloca el código frente a la cámara o ingresa el código de prueba.</p><video id="cameraVideo" class="camera-video hidden" playsinline></video><div class="scanner-actions"><button id="startCamera" class="btn btn-outline">Activar cámara</button><button id="stopCamera" class="btn btn-light hidden">Detener cámara</button></div></div>
+          <div class="scan-form card"><h3>Buscar por código</h3><p class="muted">Prueba con: <b>1001</b>, <b>1002</b>, <b>1003</b> o <b>1004</b>.</p><form id="scanForm"><label for="scanCode">Código del producto</label><div class="input-row"><input id="scanCode" placeholder="Ej. 1001" required><button class="btn btn-primary">Buscar</button></div></form><div id="scanResult" class="scan-result muted">El resultado aparecerá aquí.</div></div>
+        </div>
+      </section>
+
+      <section id="view-cart" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">RESUMEN DE COMPRA</p><h1>Mi carrito</h1><p class="muted">Revisa tus productos antes de continuar.</p></div></div>
+        <div class="cart-layout"><div id="cartItems" class="card cart-items"></div><div class="card summary-card"><h3>Resumen</h3><div class="summary-line"><span>Productos</span><b id="subtotal">S/ 0.00</b></div><div class="summary-line"><span>Descuento</span><b>S/ 0.00</b></div><div class="summary-line total-line"><span>Total a pagar</span><strong id="cartTotal">S/ 0.00</strong></div><button id="goCheckout" class="btn btn-primary btn-block">Continuar al pago →</button><p class="tiny muted">Pago simulado para fines de demostración.</p></div></div>
+      </section>
+
+      <section id="view-checkout" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">ÚLTIMO PASO</p><h1>Confirmar pago</h1><p class="muted">Selecciona un método de pago para completar tu compra.</p></div></div>
+        <div class="checkout-card card"><div><h3>Método de pago</h3><label class="payment-option"><input type="radio" name="payment" value="Yape / Plin" checked><span class="pay-icon purple">Y</span><span><b>Yape / Plin</b><small>Pago digital simulado</small></span></label><label class="payment-option"><input type="radio" name="payment" value="Tarjeta"><span class="pay-icon blue">▰</span><span><b>Tarjeta de crédito / débito</b><small>Pago con tarjeta simulado</small></span></label><label class="payment-option"><input type="radio" name="payment" value="Efectivo"><span class="pay-icon green">S/</span><span><b>Efectivo</b><small>Pago en caja simulado</small></span></label></div><div class="checkout-total"><span>Total a pagar</span><strong id="checkoutTotal">S/ 0.00</strong><button id="confirmPayment" class="btn btn-primary btn-block">Confirmar pago</button><p class="tiny muted">No se realiza ningún cobro real.</p></div></div>
+      </section>
+
+      <section id="view-success" class="view hidden">
+        <div class="success-card card"><div class="success-check">✓</div><p class="eyebrow">OPERACIÓN COMPLETADA</p><h1>¡Compra realizada!</h1><p class="muted">Tu compra se registró correctamente en el sistema.</p><div class="receipt" id="receipt"></div><button class="btn btn-primary" id="newPurchase">Volver al inicio</button><button class="btn btn-outline" id="printReceipt">Imprimir comprobante</button></div>
+      </section>
+
+      <section id="view-history" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">TUS MOVIMIENTOS</p><h1>Historial de compras</h1><p class="muted">Consulta las compras realizadas en este navegador.</p></div></div><div id="historyList" class="card table-card"></div>
+      </section>
+
+      <section id="view-promos" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">OFERTAS</p><h1>Promociones</h1><p class="muted">Aprovecha nuestras ofertas de demostración.</p></div></div><div class="promo-grid"><div class="promo-card promo-blue"><span>🥤</span><p>OFERTA DEL DÍA</p><h2>Agua San Mateo</h2><b>S/ 1.50</b><small>Hidratación para todos los días.</small></div><div class="promo-card promo-purple"><span>🍪</span><p>PARA COMPARTIR</p><h2>Galletas Oreo</h2><b>S/ 3.50</b><small>Un snack para cualquier momento.</small></div></div>
+      </section>
+
+      <section id="view-admin" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">GESTIÓN DEL NEGOCIO</p><h1>Panel administrador</h1><p class="muted">Administra productos, inventario y ventas.</p></div><button id="addProductBtn" class="btn btn-primary">+ Nuevo producto</button></div>
+        <div class="stats-grid"><div class="stat-card"><span>Productos registrados</span><strong id="statProducts">0</strong><small>En el catálogo</small></div><div class="stat-card"><span>Unidades en stock</span><strong id="statStock">0</strong><small>Inventario disponible</small></div><div class="stat-card"><span>Ventas realizadas</span><strong id="statSales">0</strong><small>Compras confirmadas</small></div><div class="stat-card"><span>Ingresos simulados</span><strong id="statRevenue">S/ 0.00</strong><small>Total acumulado</small></div></div>
+        <div class="card table-card"><div class="section-heading"><h2>Inventario de productos</h2><span class="muted tiny">Puedes editar o eliminar productos</span></div><div class="table-wrap"><table><thead><tr><th>Producto</th><th>Código</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead><tbody id="adminProducts"></tbody></table></div></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="productModal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="closeModal">×</button><p class="eyebrow">ADMINISTRACIÓN</p><h2 id="modalTitle">Nuevo producto</h2><form id="productForm"><input type="hidden" id="editId"><label>Nombre<input id="formName" required></label><div class="form-two"><label>Código<input id="formCode" required></label><label>Categoría<select id="formCategory"><option>Bebidas</option><option>Snacks</option><option>Abarrotes</option><option>Lácteos</option></select></label></div><div class="form-two"><label>Precio (S/)<input id="formPrice" type="number" min="0.1" step="0.1" required></label><label>Stock<input id="formStock" type="number" min="0" step="1" required></label></div><button class="btn btn-primary btn-block">Guardar producto</button></form></div></div>
+  <div id="toast" class="toast"></div>
+  <footer>Minimarket+ · Sistema Integrado de Compras Automatizadas · Prototipo académico</footer>
+  <script src="scripts/products.js"></script>
+  <script src="scripts/app.js"></script>
 </body>
 </html>
